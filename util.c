@@ -95,7 +95,7 @@ _rl_walphabetic (WCHAR_T wc)
 #endif
 
 /* How to abort things. */
-int
+void
 _rl_abort_internal (void)
 {
   if (RL_ISSTATE (RL_STATE_TIMEOUT) == 0)
@@ -115,13 +115,13 @@ _rl_abort_internal (void)
   _rl_command_to_execute = 0;
 
   _rl_longjmp (_rl_top_level, 1);
-  return (0);
 }
 
 int
 rl_abort (int count, int key)
 {
-  return (_rl_abort_internal ());
+  _rl_abort_internal ();
+  return 0;
 }
 
 int
@@ -147,7 +147,7 @@ rl_tty_status (int count, int key)
 char *
 rl_copy_text (int from, int to)
 {
-  register int length;
+  size_t length;
   char *copy;
 
   /* Fix it if the caller is confused. */
@@ -180,9 +180,9 @@ rl_extend_line_buffer (int len)
 int
 rl_tilde_expand (int ignore, int key)
 {
-  register int start, end;
+  int start, end;
   char *homedir, *temp;
-  int len;
+  size_t len;
 
   end = rl_point;
   start = end - 1;
